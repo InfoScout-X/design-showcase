@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清山茶室 · 山间一盏茶</title>
+<style>
+  :root{
+    --ink:#22312a;        /* 墨绿近黑 */
+    --pine:#2f5d46;       /* 松绿 */
+    --pine-soft:#e7ede6;  /* 浅松绿 */
+    --cream:#f7f2e7;      /* 米白 */
+    --paper:#fffdf7;      /* 纸白 */
+    --gold:#b98a3e;       /* 茶金 */
+    --gold-soft:#efe3c8;
+    --clay:#a8573c;       /* 陶土红点缀 */
+    --line:#dcd5c2;
+    --muted:#6b7268;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Songti SC","Noto Serif SC",serif;
+    color:var(--ink);background:var(--cream);
+    line-height:1.7;overflow-x:hidden;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,242,231,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1080px;margin:0 auto;padding:0 20px;
+    height:64px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-size:22px;letter-spacing:.35em;font-weight:700}
+  .brand small{display:block;font-size:10px;letter-spacing:.5em;color:var(--gold);font-weight:400}
+  .nav-links{display:flex;gap:28px;font-size:15px}
+  .nav-links a{padding:8px 2px;border-bottom:2px solid transparent}
+  .nav-links a:hover{border-color:var(--gold);color:var(--pine)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:12px 28px;border-radius:999px;
+    border:1px solid var(--pine);background:var(--pine);color:#fff;
+    font-size:16px;letter-spacing:.15em;transition:.2s;
+  }
+  .btn:hover{background:#24493a}
+  .btn.ghost{background:transparent;color:var(--pine)}
+  .btn.ghost:hover{background:var(--pine-soft)}
+  .nav-cta{padding:10px 22px;min-height:44px}
+
+  /* ---------- 通用 ---------- */
+  section{padding:88px 20px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{font-size:13px;letter-spacing:.5em;color:var(--gold);margin-bottom:14px}
+  h2{font-size:clamp(28px,5vw,40px);line-height:1.3;letter-spacing:.08em}
+  .lead{color:var(--muted);max-width:620px;margin-top:12px;font-size:16px}
+  .divider{width:56px;height:2px;background:var(--gold);margin:28px 0}
+
+  /* ---------- 首屏 ---------- */
+  .hero{padding:0;background:linear-gradient(180deg,#eef0e6 0%,var(--cream) 78%)}
+  .hero-inner{max-width:1080px;margin:0 auto;padding:84px 20px 0;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(40px,7vw,64px);line-height:1.25;letter-spacing:.06em}
+  .hero h1 em{font-style:normal;color:var(--pine)}
+  .hero p{color:var(--muted);margin:20px 0 32px;max-width:480px;font-size:17px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:32px;margin-top:44px;flex-wrap:wrap}
+  .hero-meta b{display:block;font-size:24px;color:var(--pine)}
+  .hero-meta span{font-size:13px;color:var(--muted);letter-spacing:.2em}
+  /* 山形视觉：纯 CSS 渐变 + 内联 SVG 山峦 */
+  .hero-art{position:relative;border-radius:24px 24px 0 0;overflow:hidden;
+    background:linear-gradient(160deg,#7ba18b 0%,#4d7a60 42%,#2f5d46 100%);
+    min-height:420px}
+  .hero-art svg{position:absolute;bottom:0;left:0;width:100%;height:78%}
+  .sun{position:absolute;top:52px;right:56px;width:84px;height:84px;border-radius:50%;
+    background:radial-gradient(circle,#f6dd9a 0%,#e8b95c 55%,rgba(232,185,92,0) 72%)}
+  .hero-art .cap{position:absolute;left:24px;bottom:24px;color:#fff;z-index:2}
+  .hero-art .cap b{font-size:20px;letter-spacing:.25em;display:block}
+  .hero-art .cap span{font-size:13px;opacity:.85;letter-spacing:.15em}
+  .mountain-strip{height:120px;margin-top:-1px;
+    background:linear-gradient(180deg,var(--cream),transparent)}
+
+  /* ---------- 招牌茶 ---------- */
+  .tea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .tea-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:24px;cursor:pointer;transition:.2s;text-align:left;width:100%}
+  .tea-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(34,49,42,.10)}
+  .tea-card.active{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine) inset}
+  .tea-visual{height:150px;border-radius:14px;margin-bottom:18px;
+    display:flex;align-items:flex-end;padding:16px;color:#fff}
+  .tea-visual b{font-size:18px;letter-spacing:.2em}
+  .v-longjing{background:linear-gradient(150deg,#9db98a,#4d7a4a)}
+  .v-dahongpao{background:linear-gradient(150deg,#c98a5e,#7c3f28)}
+  .v-baihao{background:linear-gradient(150deg,#d9c98f,#8a7a3c)}
+  .tea-card h3{font-size:20px;letter-spacing:.1em}
+  .tea-card p{color:var(--muted);font-size:14px;margin:8px 0 14px;min-height:66px}
+  .tea-row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-size:20px;color:var(--clay);font-weight:700}
+  .price small{font-size:12px;color:var(--muted);font-weight:400}
+  .tag{font-size:12px;background:var(--pine-soft);color:var(--pine);
+    padding:6px 12px;border-radius:999px;letter-spacing:.1em}
+  .tea-detail{margin-top:20px;background:var(--pine);color:#f2efe4;
+    border-radius:20px;padding:28px}
+  .tea-detail h3{font-size:22px;letter-spacing:.1em}
+  .tea-detail p{opacity:.9;margin-top:8px;max-width:760px}
+  .tea-detail .steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .tea-detail .steps span{border:1px solid rgba(255,255,255,.4);border-radius:999px;
+    padding:8px 16px;font-size:14px}
+
+  /* ---------- 茶点 ---------- */
+  .snack{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .snack-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:40px}
+  .snack-item{display:flex;justify-content:space-between;gap:16px;
+    padding:22px 0;border-bottom:1px dashed var(--line)}
+  .snack-item h3{font-size:18px;letter-spacing:.08em}
+  .snack-item h3 small{display:block;font-size:13px;color:var(--muted);letter-spacing:.05em;margin-top:4px}
+  .snack-item .price{white-space:nowrap}
+  .snack-note{margin-top:28px;background:var(--gold-soft);border-radius:14px;
+    padding:18px 22px;font-size:15px}
+  .snack-note b{color:var(--clay)}
+
+  /* ---------- 到店信息 ---------- */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+  .visit-card{background:var(--paper);border:1px solid var(--line);
+    border-radius:20px;padding:28px}
+  .visit-card h3{font-size:20px;letter-spacing:.1em;margin-bottom:16px}
+  .visit-card li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--line);
+    display:flex;justify-content:space-between;gap:12px;font-size:15px}
+  .visit-card li:last-child{border-bottom:0}
+  .visit-card li span:first-child{color:var(--muted)}
+  .slots{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+  .slot{min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font-size:15px}
+  .slot.active{background:var(--pine);color:#fff;border-color:var(--pine)}
+  .reserve-msg{margin-top:16px;font-size:15px;color:var(--pine);min-height:24px}
+  .reserve-msg.ok{font-weight:700}
+
+  footer{padding:44px 20px 56px;text-align:center;color:var(--muted);font-size:14px}
+  footer .brand{font-size:18px;color:var(--ink)}
+  footer p{margin-top:10px;letter-spacing:.1em}
+
+  /* ---------- 手机 ---------- */
+  @media (max-width:760px){
+    section{padding:64px 20px}
+    .nav-links{display:none}
+    .hero-inner{grid-template-columns:1fr;padding-top:56px;gap:32px}
+    .hero-art{min-height:300px}
+    .tea-grid{grid-template-columns:1fr}
+    .snack-list{grid-template-columns:1fr}
+    .visit-grid{grid-template-columns:1fr}
+    .hero-actions .btn{flex:1;justify-content:center}
+    .tea-card p{min-height:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top">清山茶室<small>QINGSHAN TEA</small></a>
+    <div class="nav-links">
+      <a href="#tea">招牌茶</a>
+      <a href="#snack">茶点</a>
+      <a href="#visit">到店</a>
+    </div>
+    <a class="btn nav-cta" href="#visit">预约座位</a>
+  </nav>
+</header>
+
+<!-- ① 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">山 间 一 盏 茶 · 自 2021 年</p>
+      <h1>山在窗外，<br><em>茶在手里。</em></h1>
+      <p>清山茶室藏在半山腰上，没有喧闹的菜单，只有当季的三款茶、几样现做的茶点，和一整片可以慢慢看的山。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#tea">看看今日的茶</a>
+        <a class="btn ghost" href="#visit">预约座位</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>3 款</b><span>当季招牌茶</span></div>
+        <div><b>90 分钟</b><span>一席最短品茶</span></div>
+        <div><b>4.9 分</b><span>到店客人评分</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="山峦与落日的插画">
+      <div class="sun"></div>
+      <svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300 L0 190 L110 80 L210 200 L300 60 L400 190 L500 120 L500 300 Z" fill="#2a4d3a" opacity=".85"/>
+        <path d="M0 300 L0 240 L140 150 L260 250 L380 170 L500 240 L500 300 Z" fill="#1d3529"/>
+        <path d="M110 80 L150 130 L110 130 L70 130 Z" fill="#f2efe4" opacity=".9"/>
+        <path d="M300 60 L340 115 L300 115 L260 115 Z" fill="#f2efe4" opacity=".9"/>
+      </svg>
+      <div class="cap"><b>半山 · 清山茶室</b><span>推开窗，就是一整座山</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 招牌茶 -->
+<section id="tea">
+  <div class="wrap">
+    <p class="eyebrow">招 牌 茶</p>
+    <h2>今天只泡这三款，<br>每一款都泡到最好。</h2>
+    <p class="lead">点一张卡片，看看这款茶怎么泡、配什么点心。茶都是现点现泡，不提前泡好放着。</p>
+    <div class="tea-grid">
+      <button class="tea-card active" data-tea="longjing" type="button">
+        <div class="tea-visual v-longjing"><b>龙井</b></div>
+        <h3>明前龙井</h3>
+        <p>清明前采的嫩芽，豆香清、回甘快。第一口是鲜，第二口是甜。</p>
+        <div class="tea-row"><span class="price">¥68<small> / 席</small></span><span class="tag">清香型</span></div>
+      </button>
+      <button class="tea-card" data-tea="dahongpao" type="button">
+        <div class="tea-visual v-dahongpao"><b>大红袍</b></div>
+        <h3>武夷大红袍</h3>
+        <p>岩骨花香，喝起来有厚度，适合配一块甜口的茶点慢慢喝。</p>
+        <div class="tea-row"><span class="price">¥88<small> / 席</small></span><span class="tag">岩韵型</span></div>
+      </button>
+      <button class="tea-card" data-tea="baihao" type="button">
+        <div class="tea-visual v-baihao"><b>白毫银针</b></div>
+        <h3>白毫银针</h3>
+        <p>满身白毫的嫩芽，汤色淡、味道干净，像清晨山里的第一口空气。</p>
+        <div class="tea-row"><span class="price">¥78<small> / 席</small></span><span class="tag">清甜型</span></div>
+      </button>
+    </div>
+    <div class="tea-detail" id="teaDetail">
+      <h3 id="teaName">明前龙井 · 怎么泡</h3>
+      <p id="teaDesc">85℃ 的水，3 克茶，先闻干茶的豆香，再注水看芽叶慢慢沉下去。出汤 20 秒，趁热喝第一口。</p>
+      <div class="steps"><span>水温 85℃</span><span>3 克茶</span><span>配绿豆糕</span><span>可续水 3 次</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 茶点 -->
+<section class="snack" id="snack">
+  <div class="wrap">
+    <p class="eyebrow">茶 点</p>
+    <h2>茶点不多，<br>都是当天现做。</h2>
+    <p class="lead">每天早上六点开工，卖完就收。想吃哪样，到了直接点，不用提前订。</p>
+    <div class="snack-list">
+      <div class="snack-item"><h3>绿豆糕<small>清甜不腻，配龙井最好</small></h3><span class="price">¥18</span></div>
+      <div class="snack-item"><h3>桂花糯米藕<small>桂花是自家院里摘的</small></h3><span class="price">¥22</span></div>
+      <div class="snack-item"><h3>红豆沙汤圆<small>现包现煮，配大红袍</small></h3><span class="price">¥16</span></div>
+      <div class="snack-item"><h3>山核桃酥<small>烤得脆，配白毫银针</small></h3><span class="price">¥20</span></div>
+      <div class="snack-item"><h3>青团<small>只在春天有，艾草现采</small></h3><span class="price">¥15</span></div>
+      <div class="snack-item"><h3>话梅小番茄<small>酸甜开胃，解茶腻</small></h3><span class="price">¥12</span></div>
+    </div>
+    <p class="snack-note"><b>温馨提示：</b>茶点每天限量 40 份，下午四点后多半卖完。想吃全套，建议中午前到店。</p>
+  </div>
+</section>
+
+<!-- ④ 到店信息 -->
+<section id="visit">
+  <div class="wrap">
+    <p class="eyebrow">到 店 信 息</p>
+    <h2>来之前，先约个座位。</h2>
+    <p class="lead">店里只有 12 个座位，山景窗边只有 4 个。周末人多，提前约一下，到了直接坐。</p>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3>营业时间 · 地址</h3>
+        <ul>
+          <li><span>周一至周五</span><span>10:00 – 21:00</span></li>
+          <li><span>周六、周日</span><span>09:00 – 22:00</span></li>
+          <li><span>地址</span><span>青云山半山腰 12 号</span></li>
+          <li><span>怎么来</span><span>山脚坐摆渡车 10 分钟</span></li>
+          <li><span>电话</span><span>010-8888 6666</span></li>
+        </ul>
+      </div>
+      <div class="visit-card">
+        <h3>预约座位</h3>
+        <p style="color:var(--muted);font-size:15px">选一个时间段，点“确认预约”，页面会直接告诉你约好了。</p>
+        <div class="slots" id="slots">
+          <button class="slot active" type="button">今天 15:00</button>
+          <button class="slot" type="button">今天 17:00</button>
+          <button class="slot" type="button">明天 10:00</button>
+          <button class="slot" type="button">明天 15:00</button>
+        </div>
+        <button class="btn" id="reserveBtn" type="button" style="width:100%">确认预约</button>
+        <p class="reserve-msg" id="reserveMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">清山茶室</p>
+  <p>山间一盏茶 · 慢慢喝，慢慢看</p>
+  <p style="margin-top:6px">© 2026 清山茶室 · 本页为原创设计作品展示</p>
+</footer>
+
+<script>
+  // 招牌茶切换：点卡片，更新下方泡茶说明
+  var teas = {
+    longjing: {
+      name: "明前龙井 · 怎么泡",
+      desc: "85℃ 的水，3 克茶，先闻干茶的豆香，再注水看芽叶慢慢沉下去。出汤 20 秒，趁热喝第一口。",
+      steps: ["水温 85℃", "3 克茶", "配绿豆糕", "可续水 3 次"]
+    },
+    dahongpao: {
+      name: "武夷大红袍 · 怎么泡",
+      desc: "95℃ 的水，5 克茶，头一道洗茶 5 秒倒掉，第二道 15 秒出汤。岩韵足，喝完喉咙里还有花香。",
+      steps: ["水温 95℃", "5 克茶", "配红豆沙汤圆", "可续水 4 次"]
+    },
+    baihao: {
+      name: "白毫银针 · 怎么泡",
+      desc: "90℃ 的水，3 克茶，盖碗泡最合适。前三泡清甜，第四泡开始有淡淡的枣香。",
+      steps: ["水温 90℃", "3 克茶", "配山核桃酥", "可续水 5 次"]
+    }
+  };
+  var cards = document.querySelectorAll(".tea-card");
+  var detailName = document.getElementById("teaName");
+  var detailDesc = document.getElementById("teaDesc");
+  var detail = document.getElementById("teaDetail");
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      cards.forEach(function (c) { c.classList.remove("active"); });
+      card.classList.add("active");
+      var t = teas[card.getAttribute("data-tea")];
+      detailName.textContent = t.name;
+      detailDesc.textContent = t.desc;
+      detail.querySelector(".steps").innerHTML =
+        t.steps.map(function (s) { return "<span>" + s + "</span>"; }).join("");
+    });
+  });
+
+  // 预约：选时间段 + 确认
+  var slots = document.querySelectorAll("#slots .slot");
+  var chosen = "今天 15:00";
+  slots.forEach(function (slot) {
+    slot.addEventListener("click", function () {
+      slots.forEach(function (s) { s.classList.remove("active"); });
+      slot.classList.add("active");
+      chosen = slot.textContent;
+      document.getElementById("reserveMsg").textContent = "";
+      document.getElementById("reserveMsg").classList.remove("ok");
+    });
+  });
+  document.getElementById("reserveBtn").addEventListener("click", function () {
+    var msg = document.getElementById("reserveMsg");
+    msg.textContent = "约好了，" + chosen + "见，窗边座位给你留着。";
+    msg.classList.add("ok");
+  });
+</script>
+</body>
+</html>
